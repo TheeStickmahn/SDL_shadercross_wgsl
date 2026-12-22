@@ -57,7 +57,6 @@ void print_help(void)
     SDL_Log("  %-*s %s", column_width, "-c | --cull", "Allow the compiler to cull unused resource bindings. This may lead to surprising binding behavior so be careful when enabling this!");
     SDL_Log("  %-*s %s", column_width, "-g | --debug", "Generate debug information when possible. Shaders are valid only when graphics debuggers are attached.");
     SDL_Log("  %-*s %s", column_width, "-p | --pssl", "Generate PSSL-compatible shader. Destination format should be HLSL.");
-    // NOTE: Once we've merged this into mainline shadercross this option can't really be removed so we should make sure that it's useful.
     SDL_Log("  %-*s %s", column_width, "-m | --minify", "Minify WGSL shader output. Only used when transpiling to WGSL.");
 }
 
