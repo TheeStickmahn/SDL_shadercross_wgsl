@@ -135,10 +135,9 @@ typedef struct SDL_ShaderCross_HLSL_Info
 typedef struct SDL_ShaderCross_WGSL_Settings {
     /**
      * Allow non-uniform derivatives.
-     * This is required for shaders that conditionally access GPU memory.
-     * (e.g, a shader which only samples a texture if X condition is met)
-     *
-     * NOTE: Not entirely sure this explanation is correct? I'm stupid.
+     * 
+     * This is required for shaders that conditionally sample 
+     * textures without specifying any explicit derivatives.
      */
     bool allowNonUniformDerivatives;
     /**
