@@ -2434,11 +2434,10 @@ static void *SDL_ShaderCross_INTERNAL_CompileFromSPIRV(
         SDL_free(shaderInfo);
     }
 
-    if (targetFormat == SDL_GPU_SHADERFORMAT_WGSL) {
-        // Since the WGSL transpilation entirely branches off from everything else,
-        // we can't free the transpileContext here because it's never been allocated.
-        // The shader code gets freed right after CreateGPUShader is called.
-    } else {
+    // Since the WGSL transpilation entirely branches off from everything else,
+    // we can't free the transpileContext here because it's never been allocated.
+    // The shader code gets freed right after CreateGPUShader is called.
+    if (targetFormat != SDL_GPU_SHADERFORMAT_WGSL) {
         SDL_ShaderCross_INTERNAL_DestroyTranspileContext(transpileContext);
     }
 
